@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>World Sky</title>
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+    <link rel="preconnect" href="https://api.open-meteo.com">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <section class="sky-stage" aria-label="選択した地点の空">
+        <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+        <div class="hero-content">
+          <p class="brand">World Sky</p>
+
+          <form class="search-form" id="searchForm">
+            <label class="sr-only" for="locationInput">都市を検索</label>
+            <input id="locationInput" name="location" type="search" inputmode="latin" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a city" required>
+            <button class="sr-only" type="submit">検索</button>
+          </form>
+
+          <div class="place-readout" aria-live="polite">
+            <h1 id="placeName">Tokyo</h1>
+            <p id="countryName">Japan</p>
+          </div>
+        </div>
+
+        <div class="quiet-metrics" aria-label="天気の概要">
+          <div>
+            <span>Weather</span>
+            <strong id="weatherText">--</strong>
+          </div>
+          <div>
+            <span>Temperature</span>
+            <strong id="temperatureText">--</strong>
+          </div>
+          <div>
+            <span>Wind</span>
+            <strong id="windText">--</strong>
+          </div>
+          <div>
+            <span>Sky</span>
+            <strong id="skyColorText">--</strong>
+          </div>
+        </div>
+
+        <p class="status-text" id="statusText">Type a city name and press Enter.</p>
+      </section>
+
+      <section class="details-section" aria-label="詳しい情報">
+        <div class="details-intro">
+          <p class="section-kicker">Details</p>
+          <h2 id="detailTitle">Tokyoの空</h2>
+          <p id="detailSummary">現地の時刻、太陽、候補地点をここで確認できます。</p>
+        </div>
+
+        <div class="details-grid">
+          <article class="detail-card large">
+            <p class="card-label">Local Time</p>
+            <strong id="localTime">--:--</strong>
+            <span id="localDate">----</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="card-label">Sun</p>
+            <dl>
+              <div>
+                <dt>Sunrise</dt>
+                <dd id="sunriseText">--</dd>
+              </div>
+              <div>
+                <dt>Sunset</dt>
+                <dd id="sunsetText">--</dd>
+              </div>
+              <div>
+                <dt>Daylight</dt>
+                <dd id="daylightText">--</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="detail-card">
+            <p class="card-label">Atmosphere</p>
+            <dl>
+              <div>
+                <dt>Humidity</dt>
+                <dd id="humidityText">--</dd>
+              </div>
+              <div>
+                <dt>Cloud Cover</dt>
+                <dd id="cloudCoverText">--</dd>
+              </div>
+              <div>
+                <dt>Sky Tone</dt>
+                <dd id="skyToneText">--</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="detail-card">
+            <p class="card-label">Location</p>
+            <dl>
+              <div>
+                <dt>Latitude</dt>
+                <dd id="latitudeText">--</dd>
+              </div>
+              <div>
+                <dt>Longitude</dt>
+                <dd id="longitudeText">--</dd>
+              </div>
+              <div>
+                <dt>Timezone</dt>
+                <dd id="timezoneText">--</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="detail-card results-card">
+            <p class="card-label">Search Results</p>
+            <div class="results-list" id="resultsList"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
